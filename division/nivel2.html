@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreCálculo El camino al Cálculo - Nivel 2</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="volver-portada" href="../index.html">← Volver a la portada</a>
+  <header class="cabecera">
+    <div class="contenedor">
+      <span id="estadoGuardado"></span>
+      <h1>PreCálculo El camino al Cálculo</h1>
+      <p>División larga.</p>
+      <span class="nivel-tag">Nivel 2 · División larga</span>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <nav class="navegacion">
+      <a href="index.html">Inicio</a>
+      <a href="nivel1.html">1 · Principiante</a>
+      <a href="nivel2.html" class="actual">2 · Medio</a>
+      <a href="nivel3.html">3 · Avanzado</a>
+    </nav>
+
+    <main>
+      <section class="tarjeta">
+        <h2>Recordatorio exprés</h2>
+        <div class="rejilla">
+          <div>
+            <h3>División larga</h3>
+            <ol class="pasos">
+              <li>Ordenar y completar huecos con 0.</li>
+              <li>Dividir los términos líderes para obtener el término del cociente.</li>
+              <li>Multiplicar y <strong>restar</strong> (cambiar signos).</li>
+              <li>Repetir hasta que grado(resto) &lt; grado(divisor).</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Antes de seguir</h3>
+            <ol class="pasos">
+              <li>Si falta un grado, escribe un 0 como hueco.</li>
+              <li>Coloca cada término del cociente sobre su término semejante.</li>
+              <li>La última resta es el <strong>resto</strong> y debe ser más pequeña que el divisor.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="nota"><strong>Comprobación rápida:</strong> Divisor · Cociente + Resto = Dividendo.</div>
+      </section>
+
+      <section class="tarjeta" id="zona">
+        <div class="encabezado-ej">
+          <h2>Práctica de refuerzo</h2>
+          <span class="pill" id="contador">1 / 8</span>
+        </div>
+        <div class="barra-progreso"><span id="barra"></span></div>
+        <div class="enunciado" id="enunciado"></div>
+        <div id="campos"></div>
+        <div class="retro" id="retro" role="status" aria-live="polite"></div>
+        <div class="acciones">
+          <button class="boton" id="comprobar" type="button">Comprobar</button>
+          <button class="boton secundario" id="pista" type="button">Pista (una línea)</button>
+          <button class="boton verde" id="siguiente" type="button" hidden>Siguiente</button>
+        </div>
+        <div class="datos">
+          <span class="dato">Aciertos: <strong id="aciertos">0</strong></span>
+          <span class="dato">Errores: <strong id="errores">0</strong></span>
+          <span class="dato">Racha: <strong id="racha">0</strong></span>
+        </div>
+      </section>
+
+      <section class="tarjeta resultado-final" id="final" hidden>
+        <h2>Refuerzo completado</h2>
+        <div class="nota-final" id="notaFinal">0%</div>
+        <p id="mensajeFinal"></p>
+        <div class="acciones" style="justify-content:center">
+          <button class="boton" type="button" onclick="location.reload()">Repetir el nivel</button>
+          <a class="boton secundario" href="nivel3.html">Ir al nivel avanzado</a>
+        </div>
+      </section>
+    </main>
+
+    <p class="credito">© 2026 Pedro Maldonado. Todos los derechos reservados.</p>
+
+  </div>
+
+  <script src="js/scorm.js"></script>
+  <script src="js/polinomios.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var CLAVE = "divPol_progreso";
+      var tipos = ["larga1", "larga2", "noMonica", "hueco", "larga1", "larga2", "noMonica", "hueco"];
+      var serie = [];
+      var i = 0, aciertos = 0, errores = 0, racha = 0, resuelto = false;
+
+      var $ = function (id) { return document.getElementById(id); };
+      SCORM.iniciar();
+      $("estadoGuardado").textContent = SCORM.modoGuardado() === "lms"
+        ? "Progreso guardado en el LMS" : "Progreso guardado en este navegador";
+      guardarProgreso(false, 0);
+
+      for (var k = 0; k < tipos.length; k++) serie.push(Poli.generar(tipos[k]));
+
+      function guardarProgreso(finalizado, porcentaje) {
+        var datos = { visto: true, finalizado: finalizado, porcentaje: porcentaje };
+        var general = {};
+        try { general = JSON.parse(window.localStorage.getItem(CLAVE) || "{}"); } catch (e) { general = {}; }
+        general.nivel2 = datos;
+        try { window.localStorage.setItem(CLAVE, JSON.stringify(general)); } catch (e) { /* ignorar */ }
+        SCORM.guardarAvance(datos);
+      }
+
+      function mostrar() {
+        var ej = serie[i];
+        $("contador").textContent = (i + 1) + " / " + serie.length;
+        $("barra").style.width = Math.round((i / serie.length) * 100) + "%";
+        $("enunciado").innerHTML = '<span class="pill">División larga</span><br>' +
+          "(" + Poli.formato(ej.A) + ") ÷ (" + Poli.formato(ej.D) + ")";
+        $("campos").innerHTML =
+          "<h3>Cociente</h3>" + Poli.entradasEscritas(ej.cociente.length, "q", "Número") +
+          "<h3>Resto</h3>" + Poli.entradasEscritas(Math.max(ej.resto.length, 1), "r", "Número") +
+          '<p class="pista-escrita">Escribe cada número dentro de sus paréntesis. «Unidades» es el término sin x.</p>';
+        $("retro").className = "retro";
+        $("retro").textContent = "";
+        resuelto = false;
+        $("comprobar").hidden = false;
+        $("pista").hidden = false;
+        $("siguiente").hidden = true;
+        $("aciertos").textContent = aciertos;
+        $("errores").textContent = errores;
+        $("racha").textContent = racha;
+        var primero = document.getElementById("q0");
+        if (primero) primero.focus();
+      }
+
+      function comprobar() {
+        if (resuelto) return;
+        var ej = serie[i];
+
+        var campos = document.querySelectorAll("#campos input.campo");
+        var falta = false;
+        for (var vi = 0; vi < campos.length; vi++) {
+          if (!String(campos[vi].value).trim()) falta = true;
+        }
+        if (falta) {
+          for (var vj = 0; vj < campos.length; vj++) {
+            if (!String(campos[vj].value).trim()) campos[vj].className = "campo incorrecto";
+          }
+          errores++;
+          racha = 0;
+          SCORM.registrarInteraccion({
+            id: "n2_e" + (i + 1), tipo: "fill-in", respuesta: "(vacío)", correcta: "",
+            resultado: "incorrect", objetivo: "division_larga"
+          });
+          $("retro").className = "retro visible incorrecto";
+          $("retro").innerHTML = "<strong>Escribe un número</strong> en cada casilla antes de continuar.";
+          $("errores").textContent = errores;
+          $("racha").textContent = racha;
+          return;
+        }
+
+        var qs = document.querySelectorAll('input[id^="q"]');
+        var rs = document.querySelectorAll('input[id^="r"]');
+        var valorQ = Poli.leerCoeficientes(qs);
+        var valorR = Poli.leerCoeficientes(rs);
+        var bienQ = Poli.mismoPolinomio(valorQ, ej.cociente);
+        var bienR = Poli.mismoPolinomio(valorR, ej.resto);
+        var bien = bienQ && bienR;
+        var respuesta = "C: " + valorQ.join(";") + " | R: " + valorR.join(";");
+        var correcta = "C: " + Poli.cadena(ej.cociente) + " | R: " + Poli.cadena(ej.resto);
+
+        SCORM.registrarInteraccion({
+          id: "n2_e" + (i + 1),
+          tipo: "fill-in",
+          respuesta: respuesta,
+          correcta: correcta,
+          resultado: bien ? "correct" : "incorrect",
+          objetivo: "division_larga"
+        });
+
+        if (bien) {
+          aciertos++;
+          racha++;
+          resuelto = true;
+          $("retro").className = "retro visible correcto";
+          $("retro").innerHTML = "<strong>Correcto.</strong> Sale " + Poli.formato(ej.cociente) +
+            " y sobra " + Poli.formato(ej.resto) + ".";
+          $("comprobar").hidden = true;
+          $("pista").hidden = true;
+          $("siguiente").hidden = false;
+        } else {
+          errores++;
+          racha = 0;
+          $("retro").className = "retro visible incorrecto";
+          $("retro").innerHTML = "<strong>Casi:</strong> " +
+            (!bienQ ? "revisa lo que sale." : "revisa lo que sobra.") +
+            " Mira los signos y algún 0 que falte.";
+        }
+        $("aciertos").textContent = aciertos;
+        $("errores").textContent = errores;
+        $("racha").textContent = racha;
+      }
+
+      function pista() {
+        var ej = serie[i];
+        var primeroCociente = ej.cociente[0];
+        $("retro").className = "retro visible pista";
+        $("retro").innerHTML = "<strong>Pista:</strong> primer término del cociente = " +
+          ej.A[0] + " ÷ " + ej.D[0] + " = " + primeroCociente +
+          ". Grado del resto &lt; " + (ej.D.length - 1) + ".";
+      }
+
+      function siguiente() {
+        i++;
+        if (i >= serie.length) {
+          var porcentaje = SCORM.calificar(aciertos, aciertos + errores, 75);
+          guardarProgreso(true, porcentaje);
+          $("zona").hidden = true;
+          $("final").hidden = false;
+          $("notaFinal").textContent = porcentaje + "%";
+          $("mensajeFinal").textContent = "Aciertos: " + aciertos + " · Errores: " + errores +
+            ". " + (porcentaje >= 75 ? "Dominas los pasos esenciales: sigue con la práctica avanzada." : "Repasa el recordatorio exprés y vuelve a intentarlo.");
+          return;
+        }
+        mostrar();
+      }
+
+      $("comprobar").addEventListener("click", comprobar);
+      $("pista").addEventListener("click", pista);
+      $("siguiente").addEventListener("click", siguiente);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !resuelto && document.activeElement && document.activeElement.classList.contains("campo")) comprobar();
+      });
+      window.addEventListener("beforeunload", function () { SCORM.confirmar(); });
+
+      mostrar();
+    })();
+  </script>
+</body>
+</html>

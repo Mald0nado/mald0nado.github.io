@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="MANIFEST_POLINOMIOS_COMPLETO_2026" version="1.2"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:imsmd="http://www.imsglobal.org/xsd/imsmd_v1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                      http://www.imsglobal.org/xsd/imsmd_v1p2 imsmd_v1p2.xsd
+                      http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <imsmd:lom>
+      <imsmd:general>
+        <imsmd:identifier>PRECALCULO-POLINOMIOS-COMPLETO-2026</imsmd:identifier>
+        <imsmd:title>
+          <imsmd:langstring xml:lang="es">PreCálculo El camino al Cálculo · Polinomios</imsmd:langstring>
+        </imsmd:title>
+        <imsmd:language>es</imsmd:language>
+        <imsmd:description>
+          <imsmd:langstring xml:lang="es">Unidad completa de polinomios del curso PreCálculo El camino al Cálculo. Incluye una portada con video y carrusel de opciones, y seis recursos con tres niveles cada uno: división de polinomios, suma y resta, multiplicación, teorema del factor y del residuo, regla de Ruffini y factorización de polinomios. Autor: Pedro Maldonado.</imsmd:langstring>
+        </imsmd:description>
+        <imsmd:keyword><imsmd:langstring xml:lang="es">polinomios</imsmd:langstring></imsmd:keyword>
+        <imsmd:keyword><imsmd:langstring xml:lang="es">división larga</imsmd:langstring></imsmd:keyword>
+        <imsmd:keyword><imsmd:langstring xml:lang="es">suma y resta</imsmd:langstring></imsmd:keyword>
+        <imsmd:keyword><imsmd:langstring xml:lang="es">multiplicación</imsmd:langstring></imsmd:keyword>
+        <imsmd:keyword><imsmd:langstring xml:lang="es">teorema del residuo</imsmd:langstring></imsmd:keyword>
+        <imsmd:keyword><imsmd:langstring xml:lang="es">teorema del factor</imsmd:langstring></imsmd:keyword>
+        <imsmd:keyword><imsmd:langstring xml:lang="es">regla de Ruffini</imsmd:langstring></imsmd:keyword>
+        <imsmd:keyword><imsmd:langstring xml:lang="es">factorización</imsmd:langstring></imsmd:keyword>
+      </imsmd:general>
+      <imsmd:educational>
+        <imsmd:interactivitytype>
+          <imsmd:source><imsmd:sourceValue>LOMv1.0</imsmd:sourceValue></imsmd:source>
+          <imsmd:value><imsmd:valueValue>active</imsmd:valueValue></imsmd:value>
+        </imsmd:interactivitytype>
+        <imsmd:learningresourcetype>
+          <imsmd:source><imsmd:sourceValue>LOMv1.0</imsmd:sourceValue></imsmd:source>
+          <imsmd:value><imsmd:valueValue>exercise</imsmd:valueValue></imsmd:value>
+        </imsmd:learningresourcetype>
+      </imsmd:educational>
+    </imsmd:lom>
+  </metadata>
+
+  <organizations default="ORG_POLINOMIOS_COMPLETO">
+    <organization identifier="ORG_POLINOMIOS_COMPLETO">
+      <title>PreCálculo El camino al Cálculo · Polinomios</title>
+
+      <item identifier="ITEM_PORTADA" identifierref="RES_PORTADA" isvisible="true">
+        <title>Portada · Polinomios</title>
+      </item>
+
+      <item identifier="ITEM_DIV_INICIO" identifierref="RES_DIV_INICIO" isvisible="true">
+        <title>División de polinomios · Inicio</title>
+      </item>
+      <item identifier="ITEM_DIV_N1" identifierref="RES_DIV_N1" isvisible="true">
+        <title>División de polinomios · Nivel 1 · Guiado</title>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_DIV_N2" identifierref="RES_DIV_N2" isvisible="true">
+        <title>División de polinomios · Nivel 2 · Refuerzo</title>
+        <adlcp:masteryscore>75</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_DIV_N3" identifierref="RES_DIV_N3" isvisible="true">
+        <title>División de polinomios · Nivel 3 · Práctica</title>
+        <adlcp:masteryscore>80</adlcp:masteryscore>
+      </item>
+
+      <item identifier="ITEM_SR_INICIO" identifierref="RES_SR_INICIO" isvisible="true">
+        <title>Suma y resta · Inicio</title>
+      </item>
+      <item identifier="ITEM_SR_N1" identifierref="RES_SR_N1" isvisible="true">
+        <title>Suma y resta · Nivel 1 · Guiado</title>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_SR_N2" identifierref="RES_SR_N2" isvisible="true">
+        <title>Suma y resta · Nivel 2 · Refuerzo</title>
+        <adlcp:masteryscore>75</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_SR_N3" identifierref="RES_SR_N3" isvisible="true">
+        <title>Suma y resta · Nivel 3 · Práctica</title>
+        <adlcp:masteryscore>80</adlcp:masteryscore>
+      </item>
+
+      <item identifier="ITEM_MULT_INICIO" identifierref="RES_MULT_INICIO" isvisible="true">
+        <title>Multiplicación · Inicio</title>
+      </item>
+      <item identifier="ITEM_MULT_N1" identifierref="RES_MULT_N1" isvisible="true">
+        <title>Multiplicación · Nivel 1 · Guiado</title>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_MULT_N2" identifierref="RES_MULT_N2" isvisible="true">
+        <title>Multiplicación · Nivel 2 · Refuerzo</title>
+        <adlcp:masteryscore>75</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_MULT_N3" identifierref="RES_MULT_N3" isvisible="true">
+        <title>Multiplicación · Nivel 3 · Práctica</title>
+        <adlcp:masteryscore>80</adlcp:masteryscore>
+      </item>
+
+      <item identifier="ITEM_TFR_INICIO" identifierref="RES_TFR_INICIO" isvisible="true">
+        <title>Teorema del factor y del residuo · Inicio</title>
+      </item>
+      <item identifier="ITEM_TFR_N1" identifierref="RES_TFR_N1" isvisible="true">
+        <title>Teorema del factor y del residuo · Nivel 1 · Guiado</title>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_TFR_N2" identifierref="RES_TFR_N2" isvisible="true">
+        <title>Teorema del factor y del residuo · Nivel 2 · Refuerzo</title>
+        <adlcp:masteryscore>75</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_TFR_N3" identifierref="RES_TFR_N3" isvisible="true">
+        <title>Teorema del factor y del residuo · Nivel 3 · Práctica</title>
+        <adlcp:masteryscore>80</adlcp:masteryscore>
+      </item>
+
+      <item identifier="ITEM_RUF_INICIO" identifierref="RES_RUF_INICIO" isvisible="true">
+        <title>Regla de Ruffini · Inicio</title>
+      </item>
+      <item identifier="ITEM_RUF_N1" identifierref="RES_RUF_N1" isvisible="true">
+        <title>Regla de Ruffini · Nivel 1 · Guiado</title>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_RUF_N2" identifierref="RES_RUF_N2" isvisible="true">
+        <title>Regla de Ruffini · Nivel 2 · Refuerzo</title>
+        <adlcp:masteryscore>75</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_RUF_N3" identifierref="RES_RUF_N3" isvisible="true">
+        <title>Regla de Ruffini · Nivel 3 · Práctica</title>
+        <adlcp:masteryscore>80</adlcp:masteryscore>
+      </item>
+
+      <item identifier="ITEM_FAC_INICIO" identifierref="RES_FAC_INICIO" isvisible="true">
+        <title>Factorización de polinomios · Inicio</title>
+      </item>
+      <item identifier="ITEM_FAC_N1" identifierref="RES_FAC_N1" isvisible="true">
+        <title>Factorización de polinomios · Nivel 1 · Guiado</title>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_FAC_N2" identifierref="RES_FAC_N2" isvisible="true">
+        <title>Factorización de polinomios · Nivel 2 · Refuerzo</title>
+        <adlcp:masteryscore>75</adlcp:masteryscore>
+      </item>
+      <item identifier="ITEM_FAC_N3" identifierref="RES_FAC_N3" isvisible="true">
+        <title>Factorización de polinomios · Nivel 3 · Práctica</title>
+        <adlcp:masteryscore>80</adlcp:masteryscore>
+      </item>
+    </organization>
+  </organizations>
+
+  <resources>
+    <resource identifier="RES_PORTADA" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html" />
+      <file href="css/estilos.css" />
+      <file href="css/inicio.css" />
+      <file href="js/carrusel.js" />
+      <file href="img/division.svg" />
+      <file href="img/suma_resta.svg" />
+      <file href="img/multiplicacion.svg" />
+      <file href="img/teorema_factor.svg" />
+      <file href="img/ruffini.svg" />
+      <file href="img/factorizacion.svg" />
+    </resource>
+
+    <resource identifier="RES_DIV_INICIO" type="webcontent" adlcp:scormtype="sco" href="division/index.html">
+      <file href="division/index.html" />
+      <file href="division/css/estilos.css" />
+      <file href="division/js/scorm.js" />
+      <file href="division/js/polinomios.js" />
+    </resource>
+    <resource identifier="RES_DIV_N1" type="webcontent" adlcp:scormtype="sco" href="division/nivel1.html">
+      <file href="division/nivel1.html" />
+      <file href="division/css/estilos.css" />
+      <file href="division/js/scorm.js" />
+      <file href="division/js/polinomios.js" />
+    </resource>
+    <resource identifier="RES_DIV_N2" type="webcontent" adlcp:scormtype="sco" href="division/nivel2.html">
+      <file href="division/nivel2.html" />
+      <file href="division/css/estilos.css" />
+      <file href="division/js/scorm.js" />
+      <file href="division/js/polinomios.js" />
+    </resource>
+    <resource identifier="RES_DIV_N3" type="webcontent" adlcp:scormtype="sco" href="division/nivel3.html">
+      <file href="division/nivel3.html" />
+      <file href="division/css/estilos.css" />
+      <file href="division/js/scorm.js" />
+      <file href="division/js/polinomios.js" />
+    </resource>
+
+    <resource identifier="RES_SR_INICIO" type="webcontent" adlcp:scormtype="sco" href="suma_resta/index.html">
+      <file href="suma_resta/index.html" />
+      <file href="suma_resta/css/estilos.css" />
+      <file href="suma_resta/js/config.js" />
+      <file href="suma_resta/js/scorm.js" />
+      <file href="suma_resta/js/leccion.js" />
+      <file href="suma_resta/js/ejercicios.js" />
+      <file href="suma_resta/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_SR_N1" type="webcontent" adlcp:scormtype="sco" href="suma_resta/nivel1.html">
+      <file href="suma_resta/nivel1.html" />
+      <file href="suma_resta/css/estilos.css" />
+      <file href="suma_resta/js/config.js" />
+      <file href="suma_resta/js/scorm.js" />
+      <file href="suma_resta/js/leccion.js" />
+      <file href="suma_resta/js/ejercicios.js" />
+      <file href="suma_resta/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_SR_N2" type="webcontent" adlcp:scormtype="sco" href="suma_resta/nivel2.html">
+      <file href="suma_resta/nivel2.html" />
+      <file href="suma_resta/css/estilos.css" />
+      <file href="suma_resta/js/config.js" />
+      <file href="suma_resta/js/scorm.js" />
+      <file href="suma_resta/js/leccion.js" />
+      <file href="suma_resta/js/ejercicios.js" />
+      <file href="suma_resta/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_SR_N3" type="webcontent" adlcp:scormtype="sco" href="suma_resta/nivel3.html">
+      <file href="suma_resta/nivel3.html" />
+      <file href="suma_resta/css/estilos.css" />
+      <file href="suma_resta/js/config.js" />
+      <file href="suma_resta/js/scorm.js" />
+      <file href="suma_resta/js/leccion.js" />
+      <file href="suma_resta/js/ejercicios.js" />
+      <file href="suma_resta/js/chatbot.js" />
+    </resource>
+
+    <resource identifier="RES_MULT_INICIO" type="webcontent" adlcp:scormtype="sco" href="multiplicacion/index.html">
+      <file href="multiplicacion/index.html" />
+      <file href="multiplicacion/css/estilos.css" />
+      <file href="multiplicacion/js/config.js" />
+      <file href="multiplicacion/js/scorm.js" />
+      <file href="multiplicacion/js/leccion.js" />
+      <file href="multiplicacion/js/ejercicios.js" />
+      <file href="multiplicacion/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_MULT_N1" type="webcontent" adlcp:scormtype="sco" href="multiplicacion/nivel1.html">
+      <file href="multiplicacion/nivel1.html" />
+      <file href="multiplicacion/css/estilos.css" />
+      <file href="multiplicacion/js/config.js" />
+      <file href="multiplicacion/js/scorm.js" />
+      <file href="multiplicacion/js/leccion.js" />
+      <file href="multiplicacion/js/ejercicios.js" />
+      <file href="multiplicacion/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_MULT_N2" type="webcontent" adlcp:scormtype="sco" href="multiplicacion/nivel2.html">
+      <file href="multiplicacion/nivel2.html" />
+      <file href="multiplicacion/css/estilos.css" />
+      <file href="multiplicacion/js/config.js" />
+      <file href="multiplicacion/js/scorm.js" />
+      <file href="multiplicacion/js/leccion.js" />
+      <file href="multiplicacion/js/ejercicios.js" />
+      <file href="multiplicacion/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_MULT_N3" type="webcontent" adlcp:scormtype="sco" href="multiplicacion/nivel3.html">
+      <file href="multiplicacion/nivel3.html" />
+      <file href="multiplicacion/css/estilos.css" />
+      <file href="multiplicacion/js/config.js" />
+      <file href="multiplicacion/js/scorm.js" />
+      <file href="multiplicacion/js/leccion.js" />
+      <file href="multiplicacion/js/ejercicios.js" />
+      <file href="multiplicacion/js/chatbot.js" />
+    </resource>
+
+    <resource identifier="RES_TFR_INICIO" type="webcontent" adlcp:scormtype="sco" href="teorema_factor_residuo/index.html">
+      <file href="teorema_factor_residuo/index.html" />
+      <file href="teorema_factor_residuo/css/estilos.css" />
+      <file href="teorema_factor_residuo/js/config.js" />
+      <file href="teorema_factor_residuo/js/scorm.js" />
+      <file href="teorema_factor_residuo/js/leccion.js" />
+      <file href="teorema_factor_residuo/js/ejercicios.js" />
+      <file href="teorema_factor_residuo/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_TFR_N1" type="webcontent" adlcp:scormtype="sco" href="teorema_factor_residuo/nivel1.html">
+      <file href="teorema_factor_residuo/nivel1.html" />
+      <file href="teorema_factor_residuo/css/estilos.css" />
+      <file href="teorema_factor_residuo/js/config.js" />
+      <file href="teorema_factor_residuo/js/scorm.js" />
+      <file href="teorema_factor_residuo/js/leccion.js" />
+      <file href="teorema_factor_residuo/js/ejercicios.js" />
+      <file href="teorema_factor_residuo/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_TFR_N2" type="webcontent" adlcp:scormtype="sco" href="teorema_factor_residuo/nivel2.html">
+      <file href="teorema_factor_residuo/nivel2.html" />
+      <file href="teorema_factor_residuo/css/estilos.css" />
+      <file href="teorema_factor_residuo/js/config.js" />
+      <file href="teorema_factor_residuo/js/scorm.js" />
+      <file href="teorema_factor_residuo/js/leccion.js" />
+      <file href="teorema_factor_residuo/js/ejercicios.js" />
+      <file href="teorema_factor_residuo/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_TFR_N3" type="webcontent" adlcp:scormtype="sco" href="teorema_factor_residuo/nivel3.html">
+      <file href="teorema_factor_residuo/nivel3.html" />
+      <file href="teorema_factor_residuo/css/estilos.css" />
+      <file href="teorema_factor_residuo/js/config.js" />
+      <file href="teorema_factor_residuo/js/scorm.js" />
+      <file href="teorema_factor_residuo/js/leccion.js" />
+      <file href="teorema_factor_residuo/js/ejercicios.js" />
+      <file href="teorema_factor_residuo/js/chatbot.js" />
+    </resource>
+
+    <resource identifier="RES_RUF_INICIO" type="webcontent" adlcp:scormtype="sco" href="ruffini/index.html">
+      <file href="ruffini/index.html" />
+      <file href="ruffini/css/estilos.css" />
+      <file href="ruffini/js/config.js" />
+      <file href="ruffini/js/scorm.js" />
+      <file href="ruffini/js/leccion.js" />
+      <file href="ruffini/js/ejercicios.js" />
+      <file href="ruffini/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_RUF_N1" type="webcontent" adlcp:scormtype="sco" href="ruffini/nivel1.html">
+      <file href="ruffini/nivel1.html" />
+      <file href="ruffini/css/estilos.css" />
+      <file href="ruffini/js/config.js" />
+      <file href="ruffini/js/scorm.js" />
+      <file href="ruffini/js/leccion.js" />
+      <file href="ruffini/js/ejercicios.js" />
+      <file href="ruffini/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_RUF_N2" type="webcontent" adlcp:scormtype="sco" href="ruffini/nivel2.html">
+      <file href="ruffini/nivel2.html" />
+      <file href="ruffini/css/estilos.css" />
+      <file href="ruffini/js/config.js" />
+      <file href="ruffini/js/scorm.js" />
+      <file href="ruffini/js/leccion.js" />
+      <file href="ruffini/js/ejercicios.js" />
+      <file href="ruffini/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_RUF_N3" type="webcontent" adlcp:scormtype="sco" href="ruffini/nivel3.html">
+      <file href="ruffini/nivel3.html" />
+      <file href="ruffini/css/estilos.css" />
+      <file href="ruffini/js/config.js" />
+      <file href="ruffini/js/scorm.js" />
+      <file href="ruffini/js/leccion.js" />
+      <file href="ruffini/js/ejercicios.js" />
+      <file href="ruffini/js/chatbot.js" />
+    </resource>
+
+    <resource identifier="RES_FAC_INICIO" type="webcontent" adlcp:scormtype="sco" href="factorizacion/index.html">
+      <file href="factorizacion/index.html" />
+      <file href="factorizacion/css/estilos.css" />
+      <file href="factorizacion/js/config.js" />
+      <file href="factorizacion/js/scorm.js" />
+      <file href="factorizacion/js/leccion.js" />
+      <file href="factorizacion/js/ejercicios.js" />
+      <file href="factorizacion/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_FAC_N1" type="webcontent" adlcp:scormtype="sco" href="factorizacion/nivel1.html">
+      <file href="factorizacion/nivel1.html" />
+      <file href="factorizacion/css/estilos.css" />
+      <file href="factorizacion/js/config.js" />
+      <file href="factorizacion/js/scorm.js" />
+      <file href="factorizacion/js/leccion.js" />
+      <file href="factorizacion/js/ejercicios.js" />
+      <file href="factorizacion/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_FAC_N2" type="webcontent" adlcp:scormtype="sco" href="factorizacion/nivel2.html">
+      <file href="factorizacion/nivel2.html" />
+      <file href="factorizacion/css/estilos.css" />
+      <file href="factorizacion/js/config.js" />
+      <file href="factorizacion/js/scorm.js" />
+      <file href="factorizacion/js/leccion.js" />
+      <file href="factorizacion/js/ejercicios.js" />
+      <file href="factorizacion/js/chatbot.js" />
+    </resource>
+    <resource identifier="RES_FAC_N3" type="webcontent" adlcp:scormtype="sco" href="factorizacion/nivel3.html">
+      <file href="factorizacion/nivel3.html" />
+      <file href="factorizacion/css/estilos.css" />
+      <file href="factorizacion/js/config.js" />
+      <file href="factorizacion/js/scorm.js" />
+      <file href="factorizacion/js/leccion.js" />
+      <file href="factorizacion/js/ejercicios.js" />
+      <file href="factorizacion/js/chatbot.js" />
+    </resource>
+  </resources>
+</manifest>

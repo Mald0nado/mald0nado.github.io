@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portada del tema de polinomios con un video introductorio y accesos a los recursos de práctica.">
+  <title>PreCálculo El camino al Cálculo · Polinomios</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/inicio.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>PreCálculo El camino al Cálculo</h1>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <main class="inicio-main">
+      <h2 class="subtema-titulo" id="subtema">Polinomios</h2>
+
+      <section class="tarjeta video-card" id="video" aria-labelledby="video-titulo">
+        <h3 id="video-titulo">COMMENT</h3>
+        <div class="video-marco">
+          <iframe
+            src="https://www.youtube.com/embed/cPsw-8RNt48?rel=0"
+            title="COMMENT · Feid"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <div class="video-pie">
+          <p>Feid · Topic</p>
+          <a href="https://www.youtube.com/watch?v=cPsw-8RNt48" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
+        </div>
+      </section>
+
+      <section class="tarjeta" id="recursos" aria-labelledby="recursos-titulo">
+        <h2 id="recursos-titulo">Elige tu punto de partida</h2>
+        <p>Tres niveles: guiado, refuerzo y práctica.</p>
+        <div class="carrusel" aria-roledescription="carrusel" aria-label="Opciones de aprendizaje">
+          <div class="carrusel-pista" id="carruselPista" tabindex="0" role="group" aria-label="Desplázate con las flechas del teclado">
+            <a class="carrusel-tarjeta" data-valor="01" href="division/index.html">
+              <img src="img/division.svg" alt="División de polinomios: P(x) dividido entre x menos a">
+              <div class="carrusel-cuerpo">
+                <span class="pill">01 · Repaso</span>
+                <h3>División de polinomios</h3>
+                <p>División larga, huecos y divisores no mónicos.</p>
+              </div>
+            </a>
+            <a class="carrusel-tarjeta" data-valor="02" href="suma_resta/index.html">
+              <img src="img/suma_resta.svg" alt="Suma y resta de polinomios: tres x al cuadrado más dos x menos uno">
+              <div class="carrusel-cuerpo">
+                <span class="pill">02 · Operaciones</span>
+                <h3>Suma y resta</h3>
+                <p>Junta términos semejantes y cuida los signos.</p>
+              </div>
+            </a>
+            <a class="carrusel-tarjeta" data-valor="03" href="multiplicacion/index.html">
+              <img src="img/multiplicacion.svg" alt="Multiplicación de polinomios: producto de dos binomios">
+              <div class="carrusel-cuerpo">
+                <span class="pill">03 · Operaciones</span>
+                <h3>Multiplicación</h3>
+                <p>Productos cruzados y binomio por trinomio.</p>
+              </div>
+            </a>
+            <a class="carrusel-tarjeta" data-valor="04" href="teorema_factor_residuo/index.html">
+              <img src="img/teorema_factor.svg" alt="Teorema del factor y del residuo: P de a decide si hay factor y vale el resto">
+              <div class="carrusel-cuerpo">
+                <span class="pill">04 · Aplicación</span>
+                <h3>Teorema del factor y del residuo</h3>
+                <p>Factor o resto con una sola evaluación.</p>
+              </div>
+            </a>
+            <a class="carrusel-tarjeta" data-valor="05" href="ruffini/index.html">
+              <img src="img/ruffini.svg" alt="Regla de Ruffini: fila de coeficientes con el resto al final">
+              <div class="carrusel-cuerpo">
+                <span class="pill">05 · Atajo</span>
+                <h3>Regla de Ruffini</h3>
+                <p>Divide entre x menos a usando solo los coeficientes.</p>
+              </div>
+            </a>
+            <a class="carrusel-tarjeta" data-valor="06" href="factorizacion/index.html">
+              <img src="img/factorizacion.svg" alt="Factorización de polinomios: escribir P(x) como producto de factores">
+              <div class="carrusel-cuerpo">
+                <span class="pill">06 · Factorización</span>
+                <h3>Factorización de polinomios</h3>
+                <p>Factor común, diferencia de cuadrados y trinomios.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="carrusel-puntos" id="carruselPuntos" aria-label="Elegir opción"></div>
+        <div class="carrusel-progreso" id="carruselProgreso" aria-hidden="true"><span></span></div>
+      </section>
+    </main>
+
+    <p class="credito">© 2026 Pedro Maldonado. Todos los derechos reservados.</p>
+  </div>
+
+  <script src="js/carrusel.js"></script>
+</body>
+</html>

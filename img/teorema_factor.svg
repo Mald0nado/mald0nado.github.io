@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="titulo">
+  <title id="titulo">Teorema del factor y regla de Ruffini</title>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e8a72"/>
+      <stop offset="1" stop-color="#262a5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#fondo)"/>
+  <circle cx="590" cy="20" r="120" fill="#fff" opacity=".09"/>
+  <circle cx="20" cy="350" r="96" fill="#fff" opacity=".07"/>
+  <text x="46" y="82" fill="#fff" font-family="Trebuchet MS, Segoe UI, sans-serif" font-size="30" font-weight="700">Teorema del factor</text>
+  <text x="46" y="178" fill="#fff" font-family="Cambria Math, Georgia, serif" font-size="54">P(a) = 0</text>
+  <text x="46" y="230" fill="#fff" font-family="Cambria Math, Georgia, serif" font-size="38">(x − a) es factor de P(x)</text>
+  <text x="46" y="288" fill="#fff" font-family="Cambria Math, Georgia, serif" font-size="30">Ruffini: baja, multiplica y suma</text>
+  <text x="46" y="326" fill="#d9f2ea" font-family="Aptos, Segoe UI, sans-serif" font-size="20">Cociente y resto en una fila</text>
+</svg>

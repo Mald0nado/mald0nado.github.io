@@ -1,0 +1,219 @@
+/* Ajustes propios de la portada del tema, sobre la hoja compartida */
+
+.subtema-titulo {
+  margin: 4px 0 20px;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  color: var(--azul);
+}
+.subtema-titulo::after {
+  content: "";
+  display: block;
+  width: 84px;
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--azul-claro), #7048b8, var(--azul-claro));
+  background-size: 200% 100%;
+  animation: deslizarLinea 4s ease-in-out infinite;
+}
+
+.video-card { border-top: 5px solid var(--verde); animation: entrarTarjeta .5s ease-out both; }
+#recursos { animation: entrarTarjeta .5s .12s ease-out both; }
+
+.video-marco {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  box-shadow: var(--sombra-alta, 0 12px 28px rgba(38,42,94,.18));
+  transform-origin: center center;
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.video-marco::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.26) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: brilloVideo 6s ease-in-out infinite;
+}
+.video-marco:hover, .video-card:hover .video-marco, .video-marco:focus-within {
+  transform: scale(1.035);
+  box-shadow: 0 20px 46px rgba(38,42,94,.3);
+}
+.video-marco iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+.video-pie p { margin: 0; color: var(--gris); font-size: .92rem; }
+.video-pie a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: #ece8f7;
+  color: var(--azul);
+  font-weight: 700;
+  text-decoration: none;
+}
+.video-pie a:hover, .video-pie a:focus-visible { background: #ded8f2; outline: 2px solid var(--azul-claro); }
+
+/* --- Stacked Card Carousel --- */
+.carrusel { position: relative; }
+
+.carrusel-pista {
+  position: relative;
+  height: 430px;
+  overflow: hidden;
+}
+.carrusel-pista:focus-visible { outline: 3px solid rgba(79,102,201,.45); outline-offset: 2px; border-radius: 14px; }
+
+/* La baraja queda a la derecha y las tarjetas asoman a ambos lados. */
+.carrusel-tarjeta {
+  position: absolute;
+  top: 0;
+  right: clamp(10px, 12%, 110px);
+  width: min(360px, 84%);
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-top: 5px solid var(--azul-claro);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff, #faf8f4);
+  color: var(--texto);
+  text-decoration: none;
+  transform: translateX(120%) scale(.86);
+  opacity: 0;
+  transform-origin: 50% 100%;
+  transition: transform .62s cubic-bezier(.2,.8,.2,1), opacity .62s ease, box-shadow .3s ease, border-color .3s ease;
+  will-change: transform;
+}
+/* Cada carta muestra su número en el borde que asoma, como en una baraja. */
+.carrusel-tarjeta::before {
+  content: attr(data-valor);
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  min-width: 34px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--azul);
+  color: #fff;
+  font: 700 .78rem/1 "Trebuchet MS", "Segoe UI", sans-serif;
+  letter-spacing: .04em;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(38,42,94,.24);
+  pointer-events: none;
+}
+.carrusel-tarjeta[data-lado="der"]::before { left: auto; right: 12px; }
+.carrusel-tarjeta.es-frontal::before { display: none; }
+.carrusel-tarjeta:nth-child(2) { border-top-color: #7048b8; }
+.carrusel-tarjeta:nth-child(3) { border-top-color: var(--verde); }
+.carrusel-tarjeta:nth-child(4) { border-top-color: #1e8a72; }
+.carrusel-tarjeta:nth-child(5) { border-top-color: #7048b8; }
+.carrusel-tarjeta:nth-child(6) { border-top-color: var(--verde); }
+.carrusel-tarjeta:hover, .carrusel-tarjeta:focus-visible {
+  box-shadow: 0 16px 32px rgba(20,52,92,.2);
+  border-color: var(--azul-claro);
+}
+.carrusel-tarjeta img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.carrusel-tarjeta:hover img, .carrusel-tarjeta:focus-visible img { transform: scale(1.07); }
+.carrusel-cuerpo { padding: 14px 16px 16px; }
+.carrusel-cuerpo h3 { margin: 6px 0 6px; color: var(--azul); font-size: 1.1rem; }
+.carrusel-cuerpo p { margin: 0 0 10px; color: var(--gris); font-size: .92rem; }
+.carrusel-cuerpo .pill { font-size: .7rem; animation: latidoSuave 3.2s ease-in-out infinite; }
+
+.carrusel-puntos { display: flex; flex-direction: row-reverse; justify-content: center; gap: 9px; margin-top: 2px; }
+.carrusel-punto {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 2px solid var(--azul-claro);
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.carrusel-punto:hover { transform: scale(1.35); background: #ece8f7; }
+.carrusel-punto.activo {
+  background: var(--azul-claro);
+  transform: scale(1.2);
+  animation: pulsoPunto 1.8s ease-out infinite;
+}
+
+.carrusel-progreso {
+  --duracion: 3.6s;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: #ded8f2;
+  overflow: hidden;
+}
+.carrusel-progreso span {
+  display: block;
+  width: 0;
+  height: 100%;
+  margin-left: auto;
+  background: linear-gradient(270deg, var(--azul-claro), #7048b8);
+}
+.carrusel-progreso.activo span { animation: llenarProgreso var(--duracion) linear forwards; }
+.carrusel-progreso.pausado span { animation-play-state: paused; }
+.carrusel-progreso[hidden] { display: none; }
+
+@keyframes pulsoPunto {
+  0% { box-shadow: 0 0 0 0 rgba(79,102,201,.38); }
+  70% { box-shadow: 0 0 0 8px rgba(79,102,201,0); }
+  100% { box-shadow: 0 0 0 0 rgba(79,102,201,0); }
+}
+@keyframes llenarProgreso { from { width: 0; } to { width: 100%; } }
+@keyframes deslizarLinea {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes brilloVideo {
+  0%, 55% { transform: translateX(-120%); }
+  85%, 100% { transform: translateX(120%); }
+}
+@keyframes entrarTarjeta {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes latidoSuave {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+  .video-marco:hover, .video-card:hover .video-marco, .video-marco:focus-within { transform: none; }
+}
+
+@media (max-width: 620px) {
+  .video-marco { min-height: 200px; }
+  .carrusel-pista { height: 380px; }
+  .carrusel-tarjeta { width: min(300px, 74%); }
+}

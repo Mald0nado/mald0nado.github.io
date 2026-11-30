@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PreCálculo El camino al Cálculo - Nivel 2</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-nivel="2">
+  <a class="volver-portada" href="../index.html">← Volver a la portada</a>
+  <header class="cabecera">
+    <div class="contenedor">
+      <span id="estadoGuardado"></span>
+      <h1>PreCálculo El camino al Cálculo</h1>
+      <p>Suma y resta de polinomios · Nivel 2: Medio.</p>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <nav class="navegacion">
+      <a href="index.html">Inicio</a>
+      <a href="nivel1.html">1 · Principiante</a>
+      <a href="nivel2.html">2 · Medio</a>
+      <a href="nivel3.html">3 · Avanzado</a>
+    </nav>
+
+    <main>
+      <section class="tarjeta" id="recordatorio" hidden>
+        <h2>Recordatorio exprés</h2>
+        <ol class="pasos" id="listaRecordatorio"></ol>
+      </section>
+
+      <section class="tarjeta" id="zona">
+        <div class="encabezado-ej">
+          <h2 id="tituloZona">Práctica</h2>
+          <span class="pill" id="contador">1 / 1</span>
+        </div>
+        <div class="barra-progreso"><span id="barra"></span></div>
+
+        <div class="ejemplo-card" id="ejemplo" hidden>
+          <div class="ejemplo-cabecera">
+            <span class="pill">Antes de empezar</span>
+            <h3 id="ejemploTitulo">Mira un ejemplo</h3>
+          </div>
+          <div class="ejemplo-flujo" id="ejemploContenido"></div>
+        </div>
+
+        <div class="enunciado" id="enunciado"></div>
+        <div id="campos"></div>
+        <div class="retro" id="retro" role="status" aria-live="polite"></div>
+        <div class="acciones">
+          <button class="boton" id="comprobar" type="button">Comprobar</button>
+          <button class="boton secundario" id="pista" type="button">Pista (una línea)</button>
+          <button class="boton verde" id="siguiente" type="button" hidden>Siguiente</button>
+        </div>
+        <div class="datos">
+          <span class="dato">Aciertos: <strong id="aciertos">0</strong></span>
+          <span class="dato">Errores: <strong id="errores">0</strong></span>
+          <span class="dato">Racha: <strong id="racha">0</strong></span>
+        </div>
+      </section>
+
+      <section class="tarjeta resultado-final" id="final" hidden>
+        <h2>Nivel completado</h2>
+        <div class="nota-final" id="notaFinal">0%</div>
+        <p id="mensajeFinal"></p>
+        <div class="acciones" style="justify-content:center">
+          <button class="boton" type="button" onclick="location.reload()">Repetir el nivel</button>
+          <a class="boton secundario" href="index.html">Volver al inicio</a>
+        </div>
+      </section>
+    </main>
+
+    <p class="credito">© 2026 Pedro Maldonado. Todos los derechos reservados.</p>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/scorm.js"></script>
+  <script src="js/ejercicios.js"></script>
+  <script src="js/leccion.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

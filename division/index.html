@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreCálculo El camino al Cálculo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="inicio">
+  <a class="volver-portada" href="../index.html">← Volver a la portada</a>
+  <header class="cabecera">
+    <div class="contenedor">
+      <span id="estadoGuardado"></span>
+      <h1>PreCálculo El camino al Cálculo</h1>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <nav class="navegacion">
+      <a href="index.html" class="actual">Inicio</a>
+      <a href="nivel1.html">1 · Principiante</a>
+      <a href="nivel2.html">2 · Medio</a>
+      <a href="nivel3.html">3 · Avanzado</a>
+    </nav>
+
+    <main class="inicio-main">
+      <section class="tarjeta vistazo-card">
+        <div class="vistazo-cabecera">
+          <span class="pill">Empieza aquí</span>
+          <h2>Un vistazo a la división</h2>
+          <p>Una cuenta se resuelve siempre igual: dividir, multiplicar, restar y repetir.</p>
+        </div>
+        <div class="vistazo-cuerpo">
+          <div class="vistazo-ejemplo">
+            <div class="vistazo-etiqueta">El ejemplo</div>
+            <div class="formula formula-grande">(6x<sup>3</sup> − x<sup>2</sup> + 2x + 4) ÷ (2x + 1)</div>
+            <div class="vistazo-resultado">Sale <strong>3x<sup>2</sup> − 2x + 2</strong> y sobra <strong>2</strong>.</div>
+          </div>
+          <ol class="vistazo-pasos">
+            <li><span class="mini-numero">1</span><span><strong>Divide</strong> los términos de mayor grado.</span></li>
+            <li><span class="mini-numero">2</span><span><strong>Multiplica</strong> y escribe el resultado debajo.</span></li>
+            <li><span class="mini-numero">3</span><span><strong>Resta</strong> y vuelve a empezar.</span></li>
+          </ol>
+        </div>
+        <div class="vistazo-cta">
+          <a class="boton" href="nivel1.html">Verlo paso a paso</a>
+        </div>
+      </section>
+
+      <section class="tarjeta niveles-card">
+        <div class="niveles-cabecera">
+          <h2>Elige tu punto de partida</h2>
+        </div>
+        <div class="rejilla rejilla-niveles">
+          <a class="tarjeta-nivel nivel-1" href="nivel1.html">
+            <span class="pill">Nivel 1</span>
+            <h3>Principiante</h3>
+            <p class="desc-nivel">Aprende con una cuenta a la vez, un ejemplo al lado y botones grandes.</p>
+            <span class="pill verde" id="estado1">Sin comenzar</span>
+          </a>
+          <a class="tarjeta-nivel nivel-2" href="nivel2.html">
+            <span class="pill ambar">Nivel 2</span>
+            <h3>Medio</h3>
+            <p class="desc-nivel">Repasa lo esencial con 8 ejercicios y una pista breve.</p>
+            <span class="pill verde" id="estado2">Sin comenzar</span>
+          </a>
+          <a class="tarjeta-nivel nivel-3" href="nivel3.html">
+            <span class="pill rojo">Nivel 3</span>
+            <h3>Avanzado</h3>
+            <p class="desc-nivel">Practica sin explicaciones con 10 retos mixtos y puntuación final.</p>
+            <span class="pill verde" id="estado3">Sin comenzar</span>
+          </a>
+        </div>
+      </section>
+
+      <details class="tarjeta docente-card">
+        <summary>Para el docente</summary>
+        <p>SCORM 1.2: guarda progreso, nota e interacciones. Sin LMS, usa este navegador.</p>
+        <div class="acciones">
+          <button class="boton secundario" id="reiniciar" type="button">Reiniciar progreso local</button>
+        </div>
+      </details>
+    </main>
+
+    <p class="credito">© 2026 Pedro Maldonado. Todos los derechos reservados.</p>
+
+  </div>
+
+  <script src="js/scorm.js"></script>
+  <script>
+    (function () {
+      var CLAVE = "divPol_progreso";
+      SCORM.iniciar();
+      SCORM.marcarCompletado();
+      document.getElementById("estadoGuardado").textContent =
+        SCORM.modoGuardado() === "lms" ? "Progreso guardado en el LMS" : "Progreso guardado en este navegador";
+
+      function leer() {
+        try { return JSON.parse(window.localStorage.getItem(CLAVE) || "{}"); }
+        catch (e) { return {}; }
+      }
+
+      function pintar() {
+        var p = leer();
+        for (var i = 1; i <= 3; i++) {
+          var datos = p["nivel" + i];
+          var el = document.getElementById("estado" + i);
+          if (datos && datos.finalizado) {
+            el.textContent = "Completado · " + (datos.porcentaje || 0) + "%";
+            el.className = "pill verde";
+          } else if (datos && datos.visto) {
+            el.textContent = "En curso";
+            el.className = "pill ambar";
+          } else {
+            el.textContent = "Sin comenzar";
+            el.className = "pill verde";
+          }
+        }
+      }
+
+      document.getElementById("reiniciar").addEventListener("click", function () {
+        if (window.confirm("¿Borrar el progreso guardado en este navegador?")) {
+          window.localStorage.removeItem(CLAVE);
+          pintar();
+        }
+      });
+
+      pintar();
+    })();
+  </script>
+</body>
+</html>

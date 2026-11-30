@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PreCálculo El camino al Cálculo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="inicio">
+  <a class="volver-portada" href="../index.html">← Volver a la portada</a>
+  <header class="cabecera">
+    <div class="contenedor">
+      <span id="estadoGuardado"></span>
+      <h1>PreCálculo El camino al Cálculo</h1>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <nav class="navegacion">
+      <a href="index.html" class="actual">Inicio</a>
+      <a href="nivel1.html">1 · Principiante</a>
+      <a href="nivel2.html">2 · Medio</a>
+      <a href="nivel3.html">3 · Avanzado</a>
+    </nav>
+
+    <main class="inicio-main">
+      <section class="tarjeta video-card" id="video" aria-labelledby="video-titulo">
+        <h3 id="video-titulo">Teorema del residuo y del factor</h3>
+        <div class="video-marco">
+          <iframe
+            src="https://www.youtube.com/embed/N7-L7ZXRBmU?rel=0"
+            title="Teorema del residuo y del factor"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <div class="video-pie">
+          <p>Profesor Particular Puebla</p>
+          <a href="https://www.youtube.com/watch?v=N7-L7ZXRBmU" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
+        </div>
+      </section>
+      <section class="tarjeta vistazo-card">
+        <div class="vistazo-cabecera">
+          <span class="pill">Empieza aquí</span>
+          <h2>Un vistazo: Teorema del factor y del residuo</h2>
+          <p>Unidad del teorema del factor y del teorema del residuo del curso PreCálculo El camino al Cálculo. Tres niveles: aprendizaje guiado, refuerzo esencial y práctica autónoma.</p>
+        </div>
+        <div class="vistazo-cuerpo">
+          <div class="vistazo-ejemplo">
+            <div class="vistazo-etiqueta">El ejemplo</div>
+            <div class="formula formula-grande" id="vistazo"></div>
+          </div>
+          <ol class="vistazo-pasos" id="pasos"></ol>
+        </div>
+        <div class="vistazo-cta">
+          <a class="boton" href="nivel1.html">Verlo paso a paso</a>
+        </div>
+      </section>
+
+      <section class="tarjeta niveles-card">
+        <div class="niveles-cabecera">
+          <h2>Elige tu punto de partida</h2>
+        </div>
+        <div class="rejilla rejilla-niveles" id="niveles"></div>
+      </section>
+
+      <details class="tarjeta docente-card">
+        <summary>Para el docente</summary>
+        <p>SCORM 1.2: guarda progreso, nota e interacciones. Sin LMS, usa este navegador.</p>
+        <div class="acciones">
+          <button class="boton secundario" id="reiniciar" type="button">Reiniciar progreso local</button>
+        </div>
+      </details>
+    </main>
+
+    <p class="credito">© 2026 Pedro Maldonado. Todos los derechos reservados.</p>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/scorm.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var conf = window.CONFIG || {};
+      var CLAVE = conf.prefijo + "progreso";
+      var $ = function (id) { return document.getElementById(id); };
+
+      SCORM.iniciar();
+      SCORM.marcarCompletado();
+      $("estadoGuardado").textContent = SCORM.modoGuardado() === "lms"
+        ? "Progreso guardado en el LMS" : "Progreso guardado en este navegador";
+      $("vistazo").innerHTML = conf.vistazo || "";
+
+      var pasos = conf.pasos || [];
+      var htmlPasos = "";
+      for (var p = 0; p < pasos.length; p++) {
+        htmlPasos += '<li><span class="mini-numero">' + (p + 1) + '</span><span>' + pasos[p] + "</span></li>";
+      }
+      $("pasos").innerHTML = htmlPasos;
+
+      var niveles = conf.niveles || [];
+      var clases = ["nivel-1", "nivel-2", "nivel-3"];
+      var pills = ["", "ambar", "rojo"];
+      var htmlNiveles = "";
+      for (var i = 0; i < niveles.length && i < 3; i++) {
+        htmlNiveles += '<a class="tarjeta-nivel ' + clases[i] + '" href="nivel' + (i + 1) + '.html">' +
+          '<span class="pill ' + pills[i] + '">Nivel ' + (i + 1) + "</span>" +
+          "<h3>" + niveles[i].titulo + "</h3>" +
+          '<p class="desc-nivel">' + niveles[i].descripcion + "</p>" +
+          '<span class="pill verde" id="estado' + (i + 1) + '">Sin comenzar</span>' +
+          "</a>";
+      }
+      $("niveles").innerHTML = htmlNiveles;
+
+      function leer() {
+        try { return JSON.parse(window.localStorage.getItem(CLAVE) || "{}"); }
+        catch (e) { return {}; }
+      }
+
+      function pintar() {
+        var progreso = leer();
+        for (var i = 1; i <= 3; i++) {
+          var datos = progreso["nivel" + i];
+          var el = $("estado" + i);
+          if (!el) continue;
+          if (datos && datos.finalizado) {
+            el.textContent = "Completado · " + (datos.porcentaje || 0) + "%";
+            el.className = "pill verde";
+          } else if (datos && datos.visto) {
+            el.textContent = "En curso";
+            el.className = "pill ambar";
+          } else {
+            el.textContent = "Sin comenzar";
+            el.className = "pill verde";
+          }
+        }
+      }
+
+      $("reiniciar").addEventListener("click", function () {
+        if (window.confirm("¿Borrar el progreso guardado en este navegador?")) {
+          window.localStorage.removeItem(CLAVE);
+          pintar();
+        }
+      });
+
+      pintar();
+    })();
+  </script>
+</body>
+</html>
